@@ -1,6 +1,5 @@
 {
   "appId": "com.mortadha.essidapp",
   "appName": "EssidAPP",
-  "webDir": "www",
-  "bundledWebRuntime": false
+  "webDir": "www"
 }

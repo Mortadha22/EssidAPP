@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EssidAPP</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080f1e;--card:#0e1a30;--card2:#131f36;--card3:#182440;
+  --border:rgba(99,155,255,0.12);--border2:rgba(99,155,255,0.2);
+  --accent:#3d7fff;--accent2:#7eb8ff;
+  --green:#22d38e;--red:#ff4060;--orange:#ff9f2e;--yellow:#f5d500;--purple:#a855f7;
+  --t1:#eef2ff;--t2:#8ba3cc;--t3:#4a6490;
+  --r:14px;--rs:10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--t1);font-family:'Poppins',sans-serif;font-size:14px;max-width:480px;margin:0 auto;display:flex;flex-direction:column;height:100%}
+
+/* ── HEADER ── */
+.hdr{flex-shrink:0;padding:12px 14px 10px;background:rgba(8,15,30,0.97);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;z-index:60;backdrop-filter:blur(10px)}
+.hdr-left .sub{font-size:11px;color:var(--t2);font-weight:400}
+.hdr-left .logo{font-size:19px;font-weight:900;letter-spacing:-.5px}
+.hdr-left .logo span{color:var(--accent)}
+.hdr-right{display:flex;gap:7px;align-items:center}
+.live-pill{background:rgba(34,211,142,.12);color:var(--green);border:1px solid rgba(34,211,142,.25);font-size:10px;font-weight:700;letter-spacing:.7px;padding:4px 9px;border-radius:20px;display:flex;align-items:center;gap:4px}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;position:relative;-webkit-tap-highlight-color:transparent;transition:.15s}
+.icon-btn:active{transform:scale(.93)}
+.ndot{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+
+/* ── CHAIN BAR ── */
+.chain-bar{flex-shrink:0;display:flex;background:var(--card);border-bottom:1px solid var(--border)}
+.cbn{flex:1;padding:10px 4px;text-align:center;font-size:11px;font-weight:600;color:var(--t3);cursor:pointer;transition:.2s;border-bottom:2px solid transparent;-webkit-tap-highlight-color:transparent}
+.cbn.active{color:var(--accent2);border-bottom-color:var(--accent)}
+
+/* ── SCROLL ── */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ── BOTTOM NAV ── */
+.bnav{flex-shrink:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:7px 0 max(13px,env(safe-area-inset-bottom));z-index:60}
+.bni{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--t3);cursor:pointer;padding:3px 10px;font-size:9px;font-weight:500;-webkit-tap-highlight-color:transparent;transition:.15s}
+.bni.active{color:var(--accent2)}
+.bni .ico{font-size:20px}
+.bnidot{width:4px;height:4px;border-radius:50%;background:var(--accent);margin:0 auto;opacity:0;transition:.2s}
+.bni.active .bnidot{opacity:1}
+
+/* ── PAGE ── */
+.page{display:none;padding:0 12px 18px;animation:fin .25s ease}
+.page.active{display:block}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ph{height:13px}
+
+/* ── WIP ── */
+.wip-s{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:55vh;gap:12px;text-align:center;padding:20px}
+.wip-ico{font-size:52px}.wip-t{font-size:17px;font-weight:700}
+.wip-d{font-size:12px;color:var(--t2);line-height:1.6;max-width:280px;font-weight:400}
+.wip-badge{background:rgba(61,127,255,.15);color:var(--accent2);border:1px solid rgba(61,127,255,.22);font-size:11px;font-weight:600;padding:5px 14px;border-radius:20px}
+
+/* ── CHIPS ── */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:7px 14px;border-radius:20px;background:var(--card);border:1px solid var(--border);font-size:11px;font-weight:600;color:var(--t2);cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:.15s}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ── LEGEND BANNER ── */
+.legend-bar{display:flex;gap:5px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:8px 10px;margin-bottom:11px;font-size:9px;font-weight:600;flex-wrap:wrap;gap:8px}
+.litem{display:flex;align-items:center;gap:4px;color:var(--t2)}
+.ldotg{width:8px;height:8px;border-radius:50%}
+.legend-bar span.sep{color:var(--border2);font-size:14px}
+
+/* ── ALERT BANNER ── */
+.alert-banner{display:none;background:linear-gradient(90deg,rgba(255,64,96,.15),rgba(255,64,96,.05));border:1px solid rgba(255,64,96,.35);border-radius:var(--rs);padding:10px 12px;margin-bottom:10px;cursor:pointer}
+.alert-banner.show{display:flex;align-items:center;gap:9px;animation:pulse-bg 2s infinite}
+@keyframes pulse-bg{0%,100%{background:linear-gradient(90deg,rgba(255,64,96,.15),rgba(255,64,96,.05))}50%{background:linear-gradient(90deg,rgba(255,64,96,.22),rgba(255,64,96,.08))}}
+.ab-ico{font-size:18px;animation:shake .5s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.ab-text{flex:1;font-size:11px;font-weight:700;color:var(--red)}
+.ab-sub{font-size:10px;color:var(--t2);font-weight:400}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#14295a,#0c1a3e 60%,#080f1e);border:1px solid var(--border2);border-radius:var(--r);padding:16px;margin-bottom:11px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(61,127,255,.18) 0%,transparent 70%)}
+.hero-tag{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.9px;margin-bottom:1px;font-weight:500}
+.hero-name{font-size:20px;font-weight:800;margin-bottom:1px}
+.hero-date{font-size:10px;color:var(--t2);margin-bottom:13px;font-weight:400}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.hs{background:rgba(255,255,255,.05);border-radius:var(--rs);padding:10px 7px;border:1px solid var(--border);text-align:center}
+.hs-lbl{font-size:9px;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;font-weight:600}
+.hs-val{font-size:22px;font-weight:800;line-height:1}
+.hs-val.g{color:var(--green)}.hs-val.r{color:var(--red)}.hs-val.o{color:var(--orange)}
+.hs-unit{font-size:9px;color:var(--t3);margin-top:1px;font-weight:400}
+.prog-wrap{margin-top:13px}
+.prog-head{display:flex;justify-content:space-between;font-size:10px;color:var(--t2);margin-bottom:5px;font-weight:400}
+.prog-head strong{color:var(--accent2);font-weight:700}
+.prog-t{height:8px;background:rgba(255,255,255,.07);border-radius:10px;overflow:hidden}
+.prog-f{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.2s ease}
+
+/* ── PRED ── */
+.pred{background:linear-gradient(135deg,#172f5e,#0e1e42);border:1px solid rgba(126,184,255,.2);border-radius:var(--r);padding:11px 13px;display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.pred-ico{font-size:22px}
+.pred-lbl{font-size:9px;color:var(--t2);text-transform:uppercase;letter-spacing:.9px;font-weight:600}
+.pred-val{font-size:17px;font-weight:700;color:var(--accent2)}
+.pred-note{font-size:10px;color:var(--orange);font-weight:500}
+
+/* ── OEE BANNER ── */
+.oee-banner{background:linear-gradient(135deg,#1a2f5e,#0f1d40);border:1px solid rgba(168,85,247,.25);border-radius:var(--r);padding:12px;margin-bottom:11px}
+.oee-title{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;font-weight:600}
+.oee-row{display:flex;align-items:center;gap:8px}
+.oee-score{font-size:38px;font-weight:900;color:var(--purple);line-height:1}
+.oee-breakdown{flex:1;display:flex;flex-direction:column;gap:4px}
+.oee-item{display:flex;align-items:center;gap:6px;font-size:10px}
+.oee-item-name{color:var(--t2);width:80px;font-weight:500}
+.oee-item-bar{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:5px;overflow:hidden}
+.oee-item-fill{height:100%;border-radius:5px;transition:width 0.6s ease}
+.oee-item-val{font-weight:700;width:36px;text-align:right;font-size:10px}
+
+/* ── KPI GRID ── */
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
+.kcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:5px;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.kcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--kc,var(--accent));opacity:.6}
+.ktop{display:flex;justify-content:space-between;align-items:center}
+.kico{font-size:18px}
+.kbadge{font-size:10px;font-weight:700;padding:3px 7px;border-radius:8px}
+.kbadge.up{background:rgba(34,211,142,.15);color:var(--green)}
+.kbadge.dn{background:rgba(255,64,96,.15);color:var(--red)}
+.kbadge.wn{background:rgba(255,159,46,.15);color:var(--orange)}
+.kval{font-size:28px;font-weight:800;line-height:1}
+.klbl{font-size:11px;color:var(--t2);font-weight:500}
+.ksub{font-size:9px;color:var(--t3);font-weight:400}
+.kpct{font-size:11px;font-weight:700;margin-top:2px}
+
+/* ── SECTION TITLE ── */
+.st{font-size:12px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:5px;letter-spacing:.2px}
+
+/* ── MACHINE STRIP ── */
+.mstrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none;margin-bottom:11px}
+.mstrip::-webkit-scrollbar{display:none}
+.mcard{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:11px 13px;min-width:118px;display:flex;flex-direction:column;gap:4px}
+.mhead{display:flex;align-items:center;justify-content:space-between}
+.mname{font-size:11px;font-weight:700}
+.sdot{width:8px;height:8px;border-radius:50%}
+.sdot.ok{background:var(--green);box-shadow:0 0 7px var(--green)}
+.sdot.wn{background:var(--orange);box-shadow:0 0 7px var(--orange)}
+.sdot.er{background:var(--red);box-shadow:0 0 7px var(--red)}
+.mico{font-size:20px;margin:2px 0}
+.mstat{font-size:9px;color:var(--t2);font-weight:400}
+.mstat strong{color:var(--t1);font-weight:700}
+.mbadge{font-size:9px;padding:2px 7px;border-radius:7px;width:fit-content;font-weight:600}
+.mbadge.ok{background:rgba(34,211,142,.1);color:var(--green)}
+.mbadge.wn{background:rgba(255,159,46,.1);color:var(--orange)}
+.mbadge.er{background:rgba(255,64,96,.1);color:var(--red)}
+
+/* ── FLOW ── */
+.flow-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:11px}
+.flow-steps{display:flex;align-items:center;margin-top:9px}
+.fstep{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.fnode{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid transparent}
+.fnode.ok{background:rgba(34,211,142,.12);border-color:var(--green)}
+.fnode.wn{background:rgba(255,159,46,.12);border-color:var(--orange)}
+.fnode.er{background:rgba(255,64,96,.12);border-color:var(--red)}
+.flbl{font-size:8px;color:var(--t2);text-align:center;max-width:46px;font-weight:500}
+.fval{font-size:10px;font-weight:700;text-align:center}
+.fpct{font-size:8px;color:var(--red);font-weight:600;text-align:center}
+.fline{flex:1;height:2px;background:var(--border);margin-bottom:20px}
+.fline.ok{background:rgba(34,211,142,.35)}
+.fline.wn{background:rgba(255,159,46,.35)}
+.fline.er{background:rgba(255,64,96,.35)}
+
+/* ── QUALITY ── */
+.qrow{display:flex;gap:9px;margin-bottom:11px;align-items:stretch}
+.qring-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.ring-c{position:relative;width:86px;height:86px}
+.rsvg{width:100%;height:100%;transform:rotate(-90deg)}
+.rbg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:9}
+.rfg{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.3s ease}
+.rlbl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.rpct{font-size:17px;font-weight:800}
+.rdesc{font-size:8px;color:var(--t2);font-weight:500}
+.qleg{width:100%;display:flex;flex-direction:column;gap:5px}
+.qi{display:flex;align-items:center;gap:5px;font-size:11px}
+.qdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.qn{flex:1;color:var(--t2);font-weight:400}
+.qp{font-weight:700}
+.loss-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;flex:1}
+.lbars{display:flex;flex-direction:column;gap:9px;margin-top:5px}
+.lbar{font-size:10px}
+.lbar-h{display:flex;justify-content:space-between;color:var(--t2);margin-bottom:4px;font-weight:400;align-items:center}
+.lbar-h strong{color:var(--t1);font-weight:700}
+.lbar-pct{font-size:9px;font-weight:700;color:var(--orange);margin-left:3px}
+.lbar-t{height:6px;background:rgba(255,255,255,.07);border-radius:5px;overflow:hidden}
+.lbar-f{height:100%;border-radius:5px;transition:width 1s ease}
+
+/* ── AI CARD ── */
+.ai-card{background:linear-gradient(135deg,rgba(61,127,255,.1),rgba(168,85,247,.08));border:1px solid rgba(168,85,247,.25);border-radius:var(--r);padding:13px;margin-bottom:11px;display:flex;align-items:center;gap:12px}
+.ai-left{text-align:center;flex-shrink:0;width:72px}
+.ai-saved{font-size:30px;font-weight:900;color:var(--purple);line-height:1}
+.ai-unit{font-size:9px;color:var(--t2);font-weight:500}
+.ai-right{flex:1}
+.ai-title{font-size:12px;font-weight:700;margin-bottom:3px}
+.ai-desc{font-size:10px;color:var(--t2);line-height:1.5;font-weight:400}
+.ai-badge{display:inline-flex;align-items:center;gap:4px;margin-top:5px;background:rgba(34,211,142,.12);color:var(--green);border:1px solid rgba(34,211,142,.2);font-size:9px;font-weight:700;padding:3px 8px;border-radius:7px}
+
+/* ── SHIFTS ── */
+.scards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:11px}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:9px;text-align:center}
+.scard.best{border-color:rgba(34,211,142,.35);background:rgba(34,211,142,.05)}
+.sbadge{font-size:8px;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);margin-bottom:1px;font-weight:600}
+.stime{font-size:9px;font-weight:500;color:var(--t2);margin-bottom:4px}
+.seff{font-size:18px;font-weight:800}
+.seff.g{color:var(--green)}.seff.o{color:var(--orange)}.seff.r{color:var(--red)}
+.scrown{font-size:13px;display:block;margin-bottom:1px}
+
+/* ── ALERTS ── */
+.alerts{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}
+.alert-card{display:flex;align-items:center;gap:9px;background:var(--card);border-radius:var(--rs);padding:11px 13px;border-left:3px solid var(--al,var(--accent))}
+.al-ico{font-size:17px;flex-shrink:0}
+.al-body{flex:1}
+.al-title{font-size:12px;font-weight:700;margin-bottom:2px}
+.al-desc{font-size:10px;color:var(--t2);font-weight:400}
+.al-time{font-size:9px;color:var(--t3);font-weight:400;white-space:nowrap}
+
+/* ── CHARTS ── */
+.cwrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:11px}
+.cwrap-title{font-size:11px;font-weight:700;color:var(--t1);margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.cbox{position:relative;width:100%;height:185px}
+.cbox.sm{height:165px}.cbox.xs{height:145px}.cbox.lg{height:220px}
+.cbox canvas{position:absolute;top:0;left:0;width:100%!important;height:100%!important}
+
+/* ── TABLE PAGE ── */
+.tbl-tabs{display:flex;gap:0;background:var(--card2);border-radius:var(--rs);padding:3px;margin-bottom:10px}
+.ttab{flex:1;text-align:center;padding:7px 3px;border-radius:7px;font-size:10px;font-weight:700;color:var(--t3);cursor:pointer;transition:.2s;-webkit-tap-highlight-color:transparent}
+.ttab.active{background:var(--accent);color:#fff}
+
+.fsection{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.fsection-title{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:9px}
+.frow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:7px}
+.frow:last-child{margin-bottom:0}
+.frow>*{flex:1}
+.fgroup label{font-size:9px;color:var(--t3);display:block;margin-bottom:3px;font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+select,input[type=datetime-local]{background:var(--card2);border:1px solid var(--border);color:var(--t1);border-radius:var(--rs);padding:8px 9px;font-size:11px;font-family:'Poppins',sans-serif;outline:none;width:100%;-webkit-appearance:none;font-weight:500}
+select:focus,input:focus{border-color:var(--accent)}
+option{background:var(--bg)}
+input[type=datetime-local]{font-size:10px;padding:8px 6px;min-width:0}
+
+.filter-btns{display:flex;gap:6px;margin-top:3px}
+.apply-btn{background:var(--accent);color:#fff;border:none;border-radius:var(--rs);padding:10px;font-family:'Poppins',sans-serif;font-size:12px;font-weight:700;cursor:pointer;flex:1;-webkit-tap-highlight-color:transparent;transition:.15s}
+.apply-btn:active{transform:scale(.97)}
+.clear-btn{background:var(--card2);color:var(--t2);border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:.15s;white-space:nowrap}
+.clear-btn:active{transform:scale(.97)}
+
+.update-btn{display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(34,211,142,.1);color:var(--green);border:1px solid rgba(34,211,142,.25);border-radius:var(--rs);padding:9px;font-family:'Poppins',sans-serif;font-size:11px;font-weight:700;cursor:pointer;width:100%;margin-top:7px;-webkit-tap-highlight-color:transparent;transition:.15s}
+.update-btn:active{transform:scale(.97)}
+.update-ico{font-size:14px;display:inline-block}
+.update-ico.spin{animation:spin .6s linear}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.tbl-wrap{overflow-x:auto;border-radius:var(--rs);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:11px}
+thead th{background:var(--card2);padding:9px 8px;text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:var(--t3);font-weight:700;white-space:nowrap;position:sticky;top:0}
+tbody tr{border-top:1px solid var(--border)}
+tbody td{padding:9px 8px;color:var(--t2);white-space:nowrap;font-weight:400;font-size:11px}
+tbody td:first-child{color:var(--t1);font-weight:600}
+.tbadge{padding:3px 7px;border-radius:6px;font-size:10px;font-weight:700;display:inline-block}
+.tbadge.ok{background:rgba(34,211,142,.12);color:var(--green)}
+.tbadge.wn{background:rgba(255,159,46,.12);color:var(--orange)}
+.tbadge.bd{background:rgba(255,64,96,.12);color:var(--red)}
+.tcount{font-size:10px;color:var(--t3);text-align:right;margin-top:5px;font-weight:400}
+
+/* ── ANALYSE ── */
+.insight{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px;margin-bottom:9px;display:flex;gap:9px;align-items:flex-start}
+.ins-ico{font-size:22px;flex-shrink:0;margin-top:1px}
+.ins-title{font-size:12px;font-weight:700;margin-bottom:3px}
+.ins-desc{font-size:11px;color:var(--t2);line-height:1.55;font-weight:400}
+.ins-tag{display:inline-block;margin-top:5px;font-size:9px;font-weight:700;padding:2px 8px;border-radius:7px}
+.kpi-sum{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:9px}
+.kpi-sum table{width:100%;font-size:11px}
+.kpi-sum thead th{padding:9px 11px;font-size:9px;background:var(--card2)}
+.kpi-sum tbody td{padding:9px 11px;font-size:11px}
+
+/* ── PARAMETRES MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card);border-radius:18px 18px 0 0;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;padding:0 0 max(20px,env(safe-area-inset-bottom));animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:12px auto 0}
+.modal-header{padding:14px 18px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--card);z-index:5}
+.modal-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px}
+.modal-close{width:30px;height:30px;border-radius:50%;background:var(--card2);border:none;color:var(--t2);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-body{padding:16px 18px}
+.param-section{margin-bottom:18px}
+.param-section-title{font-size:10px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.param-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.param-label{flex:1;font-size:12px;font-weight:600;color:var(--t1)}
+.param-sub{font-size:10px;color:var(--t2);font-weight:400}
+.param-input{width:90px;background:var(--card2);border:1px solid var(--border);color:var(--t1);border-radius:var(--rs);padding:8px 10px;font-size:13px;font-family:'Poppins',sans-serif;outline:none;text-align:center;font-weight:700}
+.param-input:focus{border-color:var(--accent)}
+.param-unit{font-size:10px;color:var(--t2);font-weight:500;flex-shrink:0;width:28px}
+.save-params-btn{width:100%;background:var(--accent);color:#fff;border:none;border-radius:var(--rs);padding:13px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-top:5px;-webkit-tap-highlight-color:transparent}
+.save-params-btn:active{transform:scale(.98)}
+.param-toggle{position:relative;width:42px;height:24px;flex-shrink:0}
+.param-toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:var(--card2);border:1px solid var(--border);border-radius:12px;transition:.25s}
+.toggle-thumb{position:absolute;height:18px;width:18px;left:3px;bottom:2px;background:var(--t2);border-radius:50%;transition:.25s}
+.param-toggle input:checked + .toggle-track{background:rgba(34,211,142,.2);border-color:var(--green)}
+.param-toggle input:checked + .toggle-track .toggle-thumb{transform:translateX(18px);background:var(--green)}
+
+/* ── COLOR LEGEND block ── */
+.color-legend{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:var(--rs);padding:9px 12px;margin-bottom:11px;flex-wrap:wrap;gap:8px}
+.cl-item{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600}
+.cl-dot{width:9px;height:9px;border-radius:50%}
+.cl-item.g .cl-dot{background:var(--green)}
+.cl-item.o .cl-dot{background:var(--orange)}
+.cl-item.r .cl-dot{background:var(--red)}
+.cl-item.g{color:var(--green)}
+.cl-item.o{color:var(--orange)}
+.cl-item.r{color:var(--red)}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:8px 16px;border-radius:20px;z-index:300;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.show{opacity:1}
+
+/* ── CHART FILTER SECTION ── */
+.chart-filter{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:11px}
+.chart-filter-title{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:9px;display:flex;align-items:center;gap:5px}
+.cf-row{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.cf-row>*{flex:1;min-width:0}
+.chart-filter-btns{display:flex;gap:6px;margin-top:6px}
+
+/* ── THRESHOLD LINES (annotation badges on chart) ── */
+.chart-threshold-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;padding:2px 7px;border-radius:6px}
+.chart-threshold-badge.red{background:rgba(255,64,96,.15);color:var(--red)}
+.chart-threshold-badge.orange{background:rgba(255,159,46,.15);color:var(--orange)}
+.chart-threshold-badge.green{background:rgba(34,211,142,.15);color:var(--green)}
+
+/* ── THRESHOLDS INFO BAR ── */
+.thresh-info{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.thresh-chip{font-size:9px;font-weight:600;padding:3px 8px;border-radius:7px;display:flex;align-items:center;gap:3px}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Données mises à jour</div>
+
+<!-- PARAMETRES MODAL -->
+<div class="modal-overlay" id="paramModal" onclick="closeParamModal(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title">⚙️ Paramètres & Seuils</div>
+      <button class="modal-close" onclick="closeParamModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="param-section">
+        <div class="param-section-title">🎯 Seuils Qualité</div>
+        <div class="param-row">
+          <div><div class="param-label">1er Choix – Objectif</div><div class="param-sub">Seuil vert / avertissement</div></div>
+          <input class="param-input" id="p_q1_target" type="number" value="90"> <span class="param-unit">%</span>
+        </div>
+        <div class="param-row">
+          <div><div class="param-label">1er Choix – Critique</div><div class="param-sub">Seuil rouge</div></div>
+          <input class="param-input" id="p_q1_critical" type="number" value="80"> <span class="param-unit">%</span>
+        </div>
+        <div class="param-row">
+          <div><div class="param-label">Taux de Pertes – Max</div><div class="param-sub">Alerte si dépassé</div></div>
+          <input class="param-input" id="p_loss_max" type="number" value="5"> <span class="param-unit">%</span>
+        </div>
+      </div>
+
+      <div class="param-section">
+        <div class="param-section-title">⏱️ Seuils Arrêts</div>
+        <div class="param-row">
+          <div><div class="param-label">Arrêt Machine – Avertissement</div><div class="param-sub">Alerte orange</div></div>
+          <input class="param-input" id="p_dt_warn" type="number" value="15"> <span class="param-unit">min</span>
+        </div>
+        <div class="param-row">
+          <div><div class="param-label">Arrêt Machine – Critique</div><div class="param-sub">Alerte rouge</div></div>
+          <input class="param-input" id="p_dt_critical" type="number" value="30"> <span class="param-unit">min</span>
+        </div>
+      </div>
+
+      <div class="param-section">
+        <div class="param-section-title">📈 Seuils Rendement (OEE)</div>
+        <div class="param-row">
+          <div><div class="param-label">Rendement – Objectif</div><div class="param-sub">Seuil vert</div></div>
+          <input class="param-input" id="p_eff_target" type="number" value="97"> <span class="param-unit">%</span>
+        </div>
+        <div class="param-row">
+          <div><div class="param-label">Rendement – Critique</div><div class="param-sub">Seuil rouge</div></div>
+          <input class="param-input" id="p_eff_critical" type="number" value="80"> <span class="param-unit">%</span>
+        </div>
+      </div>
+
+      <div class="param-section">
+        <div class="param-section-title">🏭 Production</div>
+        <div class="param-row">
+          <div><div class="param-label">Cycle Cible Presse</div><div class="param-sub">Tuiles par minute</div></div>
+          <input class="param-input" id="p_cycle_target" type="number" value="24"> <span class="param-unit">t/min</span>
+        </div>
+        <div class="param-row">
+          <div><div class="param-label">Objectif Production Shift</div><div class="param-sub">Par shift de 8h</div></div>
+          <input class="param-input" id="p_prod_target" type="number" value="7500"> <span class="param-unit">pcs</span>
+        </div>
+      </div>
+
+      <div class="param-section">
+        <div class="param-section-title">🔔 Notifications</div>
+        <div class="param-row">
+          <div><div class="param-label">Alertes critiques</div><div class="param-sub">Bandeau rouge en haut</div></div>
+          <label class="param-toggle"><input type="checkbox" id="p_alerts_banner" checked><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+        </div>
+        <div class="param-row">
+          <div><div class="param-label">Son d'alerte</div><div class="param-sub">Bip pour alertes critiques</div></div>
+          <label class="param-toggle"><input type="checkbox" id="p_sound"><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+        </div>
+      </div>
+
+      <button class="save-params-btn" onclick="saveParams()">✅ Enregistrer les paramètres</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-left">
+    <div class="sub">Bonjour, Chef 👋</div>
+    <div class="logo">Essid<span>APP</span></div>
+  </div>
+  <div class="hdr-right">
+    <div class="icon-btn" onclick="manualUpdate()" id="refreshBtn" title="Actualiser">🔄</div>
+    <div class="icon-btn" id="notifBtn">🔔<div class="ndot" id="alertDot" style="display:none"></div></div>
+    <div class="icon-btn" onclick="openParamModal()" title="Paramètres">⚙️</div>
+  </div>
+</header>
+
+<!-- CHAIN SELECTOR -->
+<div class="chain-bar">
+  <div class="cbn active" onclick="selectChain('MPC',this)">⚙️ MPC</div>
+  <div class="cbn" onclick="selectChain('GCCB1',this)">🏗️ GCCB1</div>
+  <div class="cbn" onclick="selectChain('GCCB2',this)">🏗️ GCCB2</div>
+</div>
+
+<!-- SCROLL -->
+<div class="scroll" id="mainScroll">
+
+<!-- ══ PAGE 0: DASHBOARD ══ -->
+<div class="page active" id="page-0">
+<div id="mpc-dash">
+  <div class="ph"></div>
+
+  <!-- Alert Banner -->
+  <div class="alert-banner" id="alertBanner" onclick="showPage(0); scrollToAlerts()">
+    <div class="ab-ico">🚨</div>
+    <div>
+      <div class="ab-text" id="alertBannerText">Arrêt Presse – 50min dépassé</div>
+      <div class="ab-sub">Toucher pour voir toutes les alertes</div>
+    </div>
+    <div style="color:var(--red);font-size:18px">›</div>
+  </div>
+
+  <!-- Color Legend - dynamic from params -->
+  <div class="color-legend" id="colorLegend">
+    <div class="cl-item g"><div class="cl-dot"></div><span id="legGood">Bon (&gt;90%)</span></div>
+    <div class="cl-item o"><div class="cl-dot"></div><span id="legWarn">Attention (80-90%)</span></div>
+    <div class="cl-item r"><div class="cl-dot"></div><span id="legCrit">Critique (&lt;80%)</span></div>
+  </div>
+
+  <!-- Chips -->
+  <div class="chips">
+    <div class="chip active">Aujourd'hui</div>
+    <div class="chip">Shift 6-14</div>
+    <div class="chip">Shift 14-22</div>
+    <div class="chip">Shift 22-6</div>
+    <div class="chip">Cette semaine</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-tag">Chaîne MPC · 25×40 cm</div>
+    <div class="hero-name">HAYDER GRIS CL</div>
+    <div class="hero-date">📅 19/04/2026 · Shift 6h–14h · Démarré 09:36</div>
+    <div class="hero-stats">
+      <div class="hs">
+        <div class="hs-lbl">Production</div>
+        <div class="hs-val g">5 836</div>
+        <div class="hs-unit">pièces</div>
+      </div>
+      <div class="hs">
+        <div class="hs-lbl">Rendement</div>
+        <div class="hs-val o" id="heroEff">83.6%</div>
+        <div class="hs-unit" id="heroEffObj">obj. 97%</div>
+      </div>
+      <div class="hs">
+        <div class="hs-lbl">Pertes</div>
+        <div class="hs-val r" id="heroLoss">8.6%</div>
+        <div class="hs-unit" id="heroLossObj">max 5%</div>
+      </div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-head"><span>Commande</span><strong>36% — 245m² / 680m²</strong></div>
+      <div class="prog-t"><div class="prog-f" style="width:36%"></div></div>
+    </div>
+  </div>
+
+  <!-- Predicted end -->
+  <div class="pred">
+    <div class="pred-ico">⏰</div>
+    <div>
+      <div class="pred-lbl">Fin estimée commande</div>
+      <div class="pred-val">23:22 ce soir</div>
+      <div class="pred-note">⚠️ Retard +31 min vs planning</div>
+    </div>
+  </div>
+
+  <!-- OEE Banner -->
+  <div class="oee-banner">
+    <div class="oee-title">📊 TRS – Taux de Rendement Synthétique (OEE)</div>
+    <div class="oee-row">
+      <div>
+        <div class="oee-score">68%</div>
+        <div style="font-size:9px;color:var(--t2);font-weight:500;margin-top:2px">Score Global</div>
+      </div>
+      <div class="oee-breakdown">
+        <div class="oee-item">
+          <span class="oee-item-name">Disponibilité</span>
+          <div class="oee-item-bar"><div class="oee-item-fill" id="oeeDispo" style="width:89.6%;background:var(--orange)"></div></div>
+          <span class="oee-item-val" style="color:var(--orange)">89.6%</span>
+        </div>
+        <div class="oee-item">
+          <span class="oee-item-name">Performance</span>
+          <div class="oee-item-bar"><div class="oee-item-fill" style="width:95%;background:var(--green)"></div></div>
+          <span class="oee-item-val" style="color:var(--green)">95%</span>
+        </div>
+        <div class="oee-item">
+          <span class="oee-item-name">Qualité (1C)</span>
+          <div class="oee-item-bar"><div class="oee-item-fill" id="oeeQ1" style="width:80%;background:var(--orange)"></div></div>
+          <span class="oee-item-val" id="oeeQ1Val" style="color:var(--orange)">80%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Grid -->
+  <div class="kgrid">
+    <div class="kcard" style="--kc:var(--accent)">
+      <div class="ktop"><span class="kico">🏭</span><span class="kbadge up">+2.1%</span></div>
+      <div class="kval">5 836</div>
+      <div class="klbl">Total Pressées</div>
+      <div class="ksub" id="kpiCycleSub">Cycle: 24 t/min</div>
+      <div class="kpct" style="color:var(--accent2)" id="kpiProdObj">Obj: 7 500 pcs</div>
+    </div>
+    <div class="kcard" style="--kc:var(--orange)">
+      <div class="ktop"><span class="kico">⭐</span><span class="kbadge wn" id="kpiQ1Badge">−10pts</span></div>
+      <div class="kval" style="color:var(--orange)" id="kpiQ1Val">80%</div>
+      <div class="klbl">1er Choix</div>
+      <div class="ksub" id="kpiQ1Obj">Objectif: 90%</div>
+      <div class="kpct" style="color:var(--orange)" id="kpiQ1Status">⚠️ Bas</div>
+    </div>
+    <div class="kcard" style="--kc:var(--red)">
+      <div class="ktop"><span class="kico">⚠️</span><span class="kbadge dn" id="kpiLossBadge">8.6%</span></div>
+      <div class="kval" style="color:var(--red)">500</div>
+      <div class="klbl">Pertes Totales</div>
+      <div class="ksub">Séchoir: 200 pcs</div>
+      <div class="kpct" style="color:var(--red)" id="kpiLossMax">Max: 5%</div>
+    </div>
+    <div class="kcard" style="--kc:var(--red)">
+      <div class="ktop"><span class="kico">⏱️</span><span class="kbadge dn">+20min</span></div>
+      <div class="kval" style="color:var(--red)">50<span style="font-size:13px;font-weight:600">m</span></div>
+      <div class="klbl">Arrêt Total</div>
+      <div class="ksub">Presse: 50min</div>
+      <div class="kpct" style="color:var(--red)" id="kpiDtMax">Max: 30min</div>
+    </div>
+  </div>
+
+  <!-- AI Card -->
+  <div class="ai-card">
+    <div class="ai-left">
+      <div class="ai-saved">53</div>
+      <div class="ai-unit">tuiles sauvées</div>
+    </div>
+    <div class="ai-right">
+      <div class="ai-title">🤖 IA – Impact Mesuré</div>
+      <div class="ai-desc">Réduction de pertes: <strong style="color:var(--purple)">~10%</strong>. Sans IA, pertes estimées à <strong>553 pcs</strong>. Économie = 53 tuiles × valeur unitaire.</div>
+      <div class="ai-badge">✅ IA ACTIVE · Shift en cours</div>
+    </div>
+  </div>
+
+  <!-- Machines -->
+  <div class="st">🔧 État Machines</div>
+  <div class="mstrip">
+    <div class="mcard"><div class="mhead"><span class="mname">Presse</span><span class="sdot er"></span></div><div class="mico">⚙️</div><div class="mstat">Cycle: <strong id="mPresseCycle">24 t/min</strong></div><div class="mbadge er" id="mPresseBadge">Arrêt 50min</div></div>
+    <div class="mcard"><div class="mhead"><span class="mname">Séchoir</span><span class="sdot ok"></span></div><div class="mico">🌡️</div><div class="mstat">Pertes: <strong>200 pcs</strong></div><div class="mbadge ok">Opérationnel</div></div>
+    <div class="mcard"><div class="mhead"><span class="mname">Émaillage</span><span class="sdot wn"></span></div><div class="mico">🎨</div><div class="mstat">Arrêt: <strong>45min</strong></div><div class="mbadge wn">Arrêt 45min</div></div>
+    <div class="mcard"><div class="mhead"><span class="mname">Four</span><span class="sdot wn"></span></div><div class="mico">🔥</div><div class="mstat">Cycle: <strong>20 t/min</strong></div><div class="mbadge wn">Arrêt 40min</div></div>
+    <div class="mcard"><div class="mhead"><span class="mname">Triage</span><span class="sdot ok"></span></div><div class="mico">📦</div><div class="mstat">Pertes: <strong>150 pcs</strong></div><div class="mbadge wn">Arrêt 40min</div></div>
+  </div>
+
+  <!-- Flow with loss % -->
+  <div class="flow-card">
+    <div class="st">⛓️ Chaîne de Production & Pertes/Étape</div>
+    <div class="flow-steps">
+      <div class="fstep">
+        <div class="fnode er">⚙️</div>
+        <div class="flbl">Presse</div>
+        <div class="fval" style="color:var(--t1)">5 836</div>
+        <div class="fpct">Réf.</div>
+      </div>
+      <div class="fline wn"></div>
+      <div class="fstep">
+        <div class="fnode ok">🌡️</div>
+        <div class="flbl">Séchoir</div>
+        <div class="fval">5 636</div>
+        <div class="fpct">−3.4%</div>
+      </div>
+      <div class="fline ok"></div>
+      <div class="fstep">
+        <div class="fnode ok">🎨</div>
+        <div class="flbl">Émail</div>
+        <div class="fval">5 536</div>
+        <div class="fpct">−1.8%</div>
+      </div>
+      <div class="fline ok"></div>
+      <div class="fstep">
+        <div class="fnode ok">🔥</div>
+        <div class="flbl">Four</div>
+        <div class="fval">5 486</div>
+        <div class="fpct">−0.9%</div>
+      </div>
+      <div class="fline ok"></div>
+      <div class="fstep">
+        <div class="fnode wn">📦</div>
+        <div class="flbl">Triage</div>
+        <div class="fval" style="color:var(--green)">5 336</div>
+        <div class="fpct">−2.7%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quality & Losses -->
+  <div class="st">⭐ Qualité & Pertes</div>
+  <div class="qrow">
+    <div class="qring-wrap">
+      <div style="font-size:10px;color:var(--t2);align-self:flex-start;font-weight:600">Choix</div>
+      <div class="ring-c">
+        <svg class="rsvg" viewBox="0 0 100 100">
+          <circle class="rbg" cx="50" cy="50" r="40"/>
+          <circle class="rfg" id="ring1C" cx="50" cy="50" r="40" stroke="#ff9f2e" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+        </svg>
+        <div class="rlbl"><div class="rpct" style="color:var(--orange)">80%</div><div class="rdesc">1er Choix</div></div>
+      </div>
+      <div class="qleg">
+        <div class="qi"><div class="qdot" style="background:var(--green)"></div><span class="qn">1er</span><span class="qp" style="color:var(--green)">80%</span></div>
+        <div class="qi"><div class="qdot" style="background:var(--orange)"></div><span class="qn">2ème</span><span class="qp" style="color:var(--orange)">10%</span></div>
+        <div class="qi"><div class="qdot" style="background:var(--red)"></div><span class="qn">3ème</span><span class="qp" style="color:var(--red)">10%</span></div>
+      </div>
+    </div>
+    <div class="loss-card">
+      <div style="font-size:10px;color:var(--t2);margin-bottom:7px;font-weight:600">Pertes / étape</div>
+      <div class="lbars">
+        <div class="lbar">
+          <div class="lbar-h"><span>Séchoir</span><strong>200 <span class="lbar-pct">40%</span></strong></div>
+          <div class="lbar-t"><div class="lbar-f" style="width:40%;background:var(--orange)"></div></div>
+        </div>
+        <div class="lbar">
+          <div class="lbar-h"><span>Triage</span><strong>150 <span class="lbar-pct">30%</span></strong></div>
+          <div class="lbar-t"><div class="lbar-f" style="width:30%;background:var(--red)"></div></div>
+        </div>
+        <div class="lbar">
+          <div class="lbar-h"><span>Émaillage</span><strong>100 <span class="lbar-pct">20%</span></strong></div>
+          <div class="lbar-t"><div class="lbar-f" style="width:20%;background:var(--yellow)"></div></div>
+        </div>
+        <div class="lbar">
+          <div class="lbar-h"><span>Four</span><strong>50 <span class="lbar-pct">10%</span></strong></div>
+          <div class="lbar-t"><div class="lbar-f" style="width:10%;background:var(--accent)"></div></div>
+        </div>
+        <div class="lbar">
+          <div class="lbar-h"><span>AI évité</span><strong style="color:var(--green)">53 <span style="color:var(--green);font-size:9px;font-weight:700">−10%</span></strong></div>
+          <div class="lbar-t"><div class="lbar-f" style="width:11%;background:var(--green)"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shifts -->
+  <div class="st">🕐 Performance Shifts</div>
+  <div class="scards">
+    <div class="scard best"><span class="scrown">👑</span><div class="sbadge">Meilleur</div><div class="stime">14h–22h</div><div class="seff g">91%</div></div>
+    <div class="scard"><span class="scrown"> </span><div class="sbadge">Actuel</div><div class="stime">6h–14h</div><div class="seff o">83%</div></div>
+    <div class="scard"><span class="scrown"> </span><div class="sbadge">Nuit</div><div class="stime">22h–6h</div><div class="seff r">78%</div></div>
+  </div>
+
+  <!-- Alerts -->
+  <div class="st" id="alertsSection">🚨 Alertes Actives</div>
+  <div class="alerts" id="alertsList">
+    <div class="alert-card" style="--al:var(--red)"><div class="al-ico">🔴</div><div class="al-body"><div class="al-title" id="alert1Title">Arrêt Presse – 50 minutes</div><div class="al-desc" id="alert1Desc">Dépasse seuil critique 30min. Vérification requise immédiatement.</div></div><div class="al-time">09:36</div></div>
+    <div class="alert-card" style="--al:var(--orange)"><div class="al-ico">🟠</div><div class="al-body"><div class="al-title" id="alert2Title">1er Choix – 80% seulement</div><div class="al-desc" id="alert2Desc">Objectif 90% non atteint ce shift. Vérifier réglages triage.</div></div><div class="al-time">11:05</div></div>
+    <div class="alert-card" style="--al:var(--yellow)"><div class="al-ico">🟡</div><div class="al-body"><div class="al-title">Retard commande +31min</div><div class="al-desc">Fin prévue 23:22 au lieu de 22:50.</div></div><div class="al-time">12:00</div></div>
+  </div>
+
+</div><!-- /mpc-dash -->
+<div id="wip-dash" style="display:none">
+  <div class="wip-s"><div class="wip-ico">🚧</div><div class="wip-t">En Développement</div><div class="wip-d">Cette chaîne sera disponible très prochainement.</div><div class="wip-badge">⏳ Bientôt disponible</div></div>
+</div>
+</div>
+
+<!-- ══ PAGE 1: GRAPHIQUES ══ -->
+<div class="page" id="page-1">
+<div id="mpc-charts">
+  <div class="ph"></div>
+
+  <!-- FILTER SECTION IN GRAPHIQUES -->
+  <div class="chart-filter">
+    <div class="chart-filter-title">🔍 Filtres Graphiques</div>
+    <div class="cf-row">
+      <div class="fgroup">
+        <label>Shift</label>
+        <select id="chartFilterShift">
+          <option value="">Tous</option>
+          <option value="6-14">Shift 6-14</option>
+          <option value="14-22">Shift 14-22</option>
+          <option value="22-6">Shift 22-6</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label>Modèle</label>
+        <select id="chartFilterModel">
+          <option value="">Tous</option>
+          <option>HAYDER GRIS CL</option>
+          <option>SALMA BLANC</option>
+          <option>NOUR BEIGE</option>
+        </select>
+      </div>
+    </div>
+    <div class="cf-row">
+      <div class="fgroup">
+        <label>Début</label>
+        <input type="datetime-local" id="chartFilterStart" value="2026-04-19T06:00">
+      </div>
+      <div class="fgroup">
+        <label>Fin</label>
+        <input type="datetime-local" id="chartFilterEnd" value="2026-04-19T14:00">
+      </div>
+    </div>
+    <div class="chart-filter-btns">
+      <button class="apply-btn" onclick="applyChartFilters()">📊 Appliquer</button>
+      <button class="clear-btn" onclick="clearChartFilters()">✕</button>
+    </div>
+  </div>
+
+  <!-- Threshold info chips -->
+  <div class="thresh-info" id="threshInfo">
+    <span class="thresh-chip" style="background:rgba(255,64,96,.12);color:var(--red)" id="tchipLoss">⚠️ Pertes max: 5%</span>
+    <span class="thresh-chip" style="background:rgba(255,64,96,.12);color:var(--red)" id="tchipDt">⏱️ Arrêt max: 30min</span>
+    <span class="thresh-chip" style="background:rgba(61,127,255,.12);color:var(--accent2)" id="tchipCycle">🏭 Cycle cible: 24 t/min</span>
+  </div>
+
+  <!-- Evolution Chart: Pertes / Cycle / Downtime over time -->
+  <div class="cwrap">
+    <div class="cwrap-title">📉 Évolution: Pertes · Cycle · Arrêts (dans le temps)</div>
+    <div class="cbox lg"><canvas id="evolutionChart"></canvas></div>
+  </div>
+
+  <!-- Existing charts -->
+  <div class="cwrap"><div class="cwrap-title">📈 Production en temps réel · Shift actuel</div><div class="cbox"><canvas id="prodChart"></canvas></div></div>
+  <div class="cwrap"><div class="cwrap-title">⚠️ Répartition des Pertes par étape</div><div class="cbox sm"><canvas id="lossDonut"></canvas></div></div>
+  <div class="cwrap"><div class="cwrap-title">⏱️ Arrêts par Machine (min)</div><div class="cbox sm"><canvas id="downtimeBar"></canvas></div></div>
+  <div class="cwrap"><div class="cwrap-title">⭐ Évolution Qualité 1er Choix (%)</div><div class="cbox"><canvas id="qualityLine"></canvas></div></div>
+  <div class="cwrap"><div class="cwrap-title">🏭 Rendement par Shift (%)</div><div class="cbox xs"><canvas id="shiftBar"></canvas></div></div>
+</div>
+<div id="wip-charts" style="display:none">
+  <div class="wip-s"><div class="wip-ico">📊</div><div class="wip-t">Graphiques non disponibles</div><div class="wip-d">Sélectionnez la chaîne MPC.</div><div class="wip-badge">⏳ Bientôt disponible</div></div>
+</div>
+</div>
+
+<!-- ══ PAGE 2: TABLEAU ══ -->
+<div class="page" id="page-2">
+<div id="mpc-table">
+  <div class="ph"></div>
+
+  <div class="tbl-tabs">
+    <div class="ttab active" onclick="selectTab(this,'general')">Général</div>
+    <div class="ttab" onclick="selectTab(this,'lose')">Pertes</div>
+    <div class="ttab" onclick="selectTab(this,'downtime')">Arrêts</div>
+    <div class="ttab" onclick="selectTab(this,'cycle')">Cycles</div>
+  </div>
+
+  <div class="fsection">
+    <div class="fsection-title">Filtres</div>
+    <div class="frow">
+      <div class="fgroup">
+        <label>Modèle</label>
+        <select id="filterModel">
+          <option value="">Tous</option>
+          <option>HAYDER GRIS CL</option>
+          <option>SALMA BLANC</option>
+          <option>NOUR BEIGE</option>
+        </select>
+      </div>
+      <div class="fgroup">
+        <label>Shift</label>
+        <select id="filterShift">
+          <option value="">Tous</option>
+          <option>6-14</option>
+          <option>14-22</option>
+          <option>22-6</option>
+        </select>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="fgroup">
+        <label>Début</label>
+        <input type="datetime-local" id="filterStart" value="2026-04-19T00:00">
+      </div>
+      <div class="fgroup">
+        <label>Fin</label>
+        <input type="datetime-local" id="filterEnd" value="2026-04-19T23:59">
+      </div>
+    </div>
+    <div class="filter-btns" style="margin-bottom:15px">
+      <button class="apply-btn" onclick="applyFilters()">🔍 Filtrer</button>
+      <button class="clear-btn" onclick="clearFilters()">✕ Effacer</button>
+    </div>
+  </div>
+
+  <button class="update-btn" onclick="manualUpdateTable()">
+    <span class="update-ico" id="tableUpdateIco">🔄</span> Actualiser tableau
+  </button>
+
+  <div class="tbl-wrap" id="tableWrap"></div>
+  <div class="tcount" id="tableCount"></div>
+</div>
+<div id="wip-table" style="display:none">
+  <div class="wip-s"><div class="wip-ico">📋</div><div class="wip-t">Données non disponibles</div><div class="wip-d">Sélectionnez la chaîne MPC.</div><div class="wip-badge">⏳ Bientôt disponible</div></div>
+</div>
+</div>
+
+<!-- ══ PAGE 3: ANALYSES ══ -->
+<div class="page" id="page-3">
+<div id="mpc-analyse">
+  <div class="ph"></div>
+
+  <div class="insight" style="border-color:rgba(61,127,255,.25);background:linear-gradient(135deg,rgba(61,127,255,.08),transparent)">
+    <div class="ins-ico">🤖</div>
+    <div><div class="ins-title">AI – Impact Positif</div><div class="ins-desc">Le système AI a détecté et éliminé <strong>53 carreaux</strong> non-conformes, évitant ~10% de pertes supplémentaires. Sans IA: 553 pcs perdues vs 500 réelles.</div><span class="ins-tag" style="background:rgba(34,211,142,.15);color:var(--green)">AI ACTIF 🟢 · Économie estimée positive</span></div>
+  </div>
+
+  <div class="insight" style="border-color:rgba(255,159,46,.25);background:linear-gradient(135deg,rgba(255,159,46,.08),transparent)">
+    <div class="ins-ico">🌡️</div>
+    <div><div class="ins-title">Goulot – Séchoir (40% des pertes)</div><div class="ins-desc">Le Séchoir cause <strong>200/500 tuiles perdues</strong> soit <strong>40%</strong> du total. Priorité: vérifier température et durée de séchage. Réduction possible: −150 pcs.</div><span class="ins-tag" style="background:rgba(255,159,46,.2);color:var(--orange)">ACTION REQUISE ⚠️</span></div>
+  </div>
+
+  <div class="insight" style="border-color:rgba(255,64,96,.25);background:linear-gradient(135deg,rgba(255,64,96,.08),transparent)">
+    <div class="ins-ico">⏱️</div>
+    <div><div class="ins-title">Arrêts – Impact Direct</div><div class="ins-desc" id="analyseArretsDesc"><strong>50min arrêt Presse</strong> = 1 200 tuiles non produites (50×24). Cause directe du retard +31min. Disponibilité actuelle: 89.6% vs objectif 95%.</div><span class="ins-tag" style="background:rgba(255,64,96,.2);color:var(--red)">CRITIQUE 🔴</span></div>
+  </div>
+
+  <div class="insight" style="border-color:rgba(34,211,142,.25);background:linear-gradient(135deg,rgba(34,211,142,.08),transparent)">
+    <div class="ins-ico">📈</div>
+    <div><div class="ins-title" id="analyseQ1Title">Objectif 1er Choix: −10 points</div><div class="ins-desc" id="analyseQ1Desc">À 80%, il manque 10 points pour atteindre l'objectif 90%. Réduire les pertes Triage de 150→50 pcs permettrait de gagner ~2 points immédiatement.</div><span class="ins-tag" style="background:rgba(61,127,255,.15);color:var(--accent2)">AMÉLIORATION 💡</span></div>
+  </div>
+
+  <div class="insight" style="border-color:rgba(245,213,0,.25);background:linear-gradient(135deg,rgba(245,213,0,.08),transparent)">
+    <div class="ins-ico">⚡</div>
+    <div><div class="ins-title">Écart Presse vs Four: 4 t/min</div><div class="ins-desc">Presse: 24t/min · Four: 20t/min. L'écart de <strong>4t/min</strong> crée une accumulation en amont du Four. À surveiller chaque heure pour éviter blocage.</div><span class="ins-tag" style="background:rgba(245,213,0,.15);color:var(--yellow)">À SURVEILLER 👁️</span></div>
+  </div>
+
+  <div class="insight" style="border-color:rgba(168,85,247,.25);background:linear-gradient(135deg,rgba(168,85,247,.08),transparent)">
+    <div class="ins-ico">📊</div>
+    <div><div class="ins-title">TRS Global: 68% (Objectif: 80%)</div><div class="ins-desc">Disponibilité 89.6% × Performance 95% × Qualité 80% = <strong>68%</strong>. Le levier principal est la Qualité (+10pts = TRS 76%). Réduire arrêts = +3pts Disponibilité.</div><span class="ins-tag" style="background:rgba(168,85,247,.15);color:var(--purple)">TRS OEE 📉</span></div>
+  </div>
+
+  <div class="st">📋 Récapitulatif KPIs vs Seuils</div>
+  <div class="kpi-sum">
+    <table>
+      <thead><tr><th>Indicateur</th><th>Valeur</th><th>Seuil</th><th>Statut</th></tr></thead>
+      <tbody id="kpiSumBody">
+        <!-- Filled dynamically -->
+      </tbody>
+    </table>
+  </div>
+</div>
+<div id="wip-analyse" style="display:none">
+  <div class="wip-s"><div class="wip-ico">🧠</div><div class="wip-t">Analyses non disponibles</div><div class="wip-d">Connectez votre Google Sheets pour les analyses automatiques.</div><div class="wip-badge">⏳ Bientôt disponible</div></div>
+</div>
+</div>
+
+</div><!-- /scroll -->
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <div class="bni active" onclick="showPage(0)"><span class="ico">🏠</span><span>Accueil</span><div class="bnidot"></div></div>
+  <div class="bni" onclick="showPage(1)"><span class="ico">📊</span><span>Graphiques</span><div class="bnidot"></div></div>
+  <div class="bni" onclick="showPage(2)"><span class="ico">📋</span><span>Tableau</span><div class="bnidot"></div></div>
+  <div class="bni" onclick="showPage(3)"><span class="ico">🧠</span><span>Analyses</span><div class="bnidot"></div></div>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ══════════════════════════════════════════════
+// PARAMS – single source of truth for all thresholds
+// ══════════════════════════════════════════════
+let params = {
+  q1_target:90, q1_critical:80, loss_max:5,
+  dt_warn:15,   dt_critical:30,
+  eff_target:97, eff_critical:80,
+  cycle_target:24, prod_target:7500,
+  alerts_banner:true, sound:false
+};
+
+// Live data (simulated)
+const liveData = {
+  downtime: 50, q1: 80, lossRate: 8.6,
+  eff: 83.6, prod: 5836, cycle: 24
+};
+
+// ══════════════════════════════════════════════
+// TIME-SERIES DATA for Evolution Chart
+// ══════════════════════════════════════════════
+const timeSeriesData = {
+  all: [
+    {time:'09:00',lossRate:10.2,cycle:24,downtime:50,shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'09:30',lossRate:9.8, cycle:24,downtime:0, shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'10:00',lossRate:9.1, cycle:23,downtime:0, shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'10:30',lossRate:8.7, cycle:24,downtime:0, shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'11:00',lossRate:8.3, cycle:24,downtime:5, shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'11:30',lossRate:8.6, cycle:23,downtime:0, shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'12:00',lossRate:8.0, cycle:24,downtime:10,shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'12:30',lossRate:7.8, cycle:24,downtime:0, shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'13:00',lossRate:7.5, cycle:24,downtime:0, shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'13:30',lossRate:7.2, cycle:24,downtime:0, shift:'6-14',model:'HAYDER GRIS CL'},
+    {time:'14:00',lossRate:6.5, cycle:24,downtime:18,shift:'14-22',model:'HAYDER GRIS CL'},
+    {time:'14:30',lossRate:6.0, cycle:24,downtime:0, shift:'14-22',model:'HAYDER GRIS CL'},
+    {time:'15:00',lossRate:5.8, cycle:24,downtime:0, shift:'14-22',model:'SALMA BLANC'},
+    {time:'15:30',lossRate:5.5, cycle:23,downtime:0, shift:'14-22',model:'SALMA BLANC'},
+    {time:'16:00',lossRate:5.2, cycle:24,downtime:8, shift:'14-22',model:'SALMA BLANC'},
+    {time:'16:30',lossRate:5.0, cycle:24,downtime:0, shift:'14-22',model:'NOUR BEIGE'},
+    {time:'17:00',lossRate:4.8, cycle:24,downtime:0, shift:'14-22',model:'NOUR BEIGE'},
+    {time:'17:30',lossRate:4.6, cycle:24,downtime:0, shift:'14-22',model:'NOUR BEIGE'},
+    {time:'18:00',lossRate:4.9, cycle:23,downtime:12,shift:'14-22',model:'NOUR BEIGE'},
+    {time:'18:30',lossRate:5.3, cycle:24,downtime:0, shift:'14-22',model:'NOUR BEIGE'},
+  ]
+};
+
+let evolutionChartInstance = null;
+let chartsInit = false;
+let chartInstances = {};
+
+// ══════════════════════════════════════════════
+// CHART FILTERS
+// ══════════════════════════════════════════════
+function getFilteredTimeData() {
+  const shiftF = document.getElementById('chartFilterShift').value;
+  const modelF = document.getElementById('chartFilterModel').value;
+  const startF = document.getElementById('chartFilterStart').value;
+  const endF   = document.getElementById('chartFilterEnd').value;
+  const startT = startF ? startF.slice(11,16) : '00:00';
+  const endT   = endF   ? endF.slice(11,16)   : '23:59';
+
+  return timeSeriesData.all.filter(r => {
+    if(shiftF && r.shift !== shiftF) return false;
+    if(modelF && r.model !== modelF) return false;
+    if(r.time < startT) return false;
+    if(r.time > endT)   return false;
+    return true;
+  });
+}
+
+function applyChartFilters() {
+  const data = getFilteredTimeData();
+  updateEvolutionChart(data);
+  showToast('📊 Graphiques filtrés · ' + data.length + ' points');
+}
+
+function clearChartFilters() {
+  document.getElementById('chartFilterShift').value = '';
+  document.getElementById('chartFilterModel').value = '';
+  document.getElementById('chartFilterStart').value = '2026-04-19T06:00';
+  document.getElementById('chartFilterEnd').value   = '2026-04-19T14:00';
+  updateEvolutionChart(timeSeriesData.all);
+  showToast('✕ Filtres graphiques effacés');
+}
+
+// ══════════════════════════════════════════════
+// UPDATE DASHBOARD FROM PARAMS (the key feature)
+// ══════════════════════════════════════════════
+function applyParamsToDashboard() {
+  // Color legend
+  document.getElementById('legGood').textContent  = `Bon (>${params.q1_target}%)`;
+  document.getElementById('legWarn').textContent  = `Attention (${params.q1_critical}–${params.q1_target}%)`;
+  document.getElementById('legCrit').textContent  = `Critique (<${params.q1_critical}%)`;
+
+  // Hero objectives
+  document.getElementById('heroEffObj').textContent  = `obj. ${params.eff_target}%`;
+  document.getElementById('heroLossObj').textContent = `max ${params.loss_max}%`;
+
+  // KPI labels
+  document.getElementById('kpiQ1Obj').textContent   = `Objectif: ${params.q1_target}%`;
+  document.getElementById('kpiLossMax').textContent  = `Max: ${params.loss_max}%`;
+  document.getElementById('kpiDtMax').textContent    = `Max: ${params.dt_critical}min`;
+  document.getElementById('kpiCycleSub').textContent = `Cycle: ${params.cycle_target} t/min`;
+  document.getElementById('kpiProdObj').textContent  = `Obj: ${params.prod_target.toLocaleString()} pcs`;
+
+  // Machine cycle
+  document.getElementById('mPresseCycle').textContent = `${params.cycle_target} t/min`;
+
+  // KPI Q1 badge & status
+  const q1Diff = liveData.q1 - params.q1_target;
+  document.getElementById('kpiQ1Badge').textContent = (q1Diff >= 0 ? '+' : '') + q1Diff + 'pts';
+  document.getElementById('kpiQ1Val').textContent   = liveData.q1 + '%';
+  const q1Color = liveData.q1 >= params.q1_target ? 'var(--green)' : liveData.q1 >= params.q1_critical ? 'var(--orange)' : 'var(--red)';
+  document.getElementById('kpiQ1Val').style.color    = q1Color;
+  document.getElementById('kpiQ1Status').textContent = liveData.q1 >= params.q1_target ? '✅ Bon' : liveData.q1 >= params.q1_critical ? '⚠️ Bas' : '🔴 Critique';
+
+  // KPI loss badge
+  document.getElementById('kpiLossBadge').textContent = liveData.lossRate + '%';
+
+  // Hero eff color
+  const effColor = liveData.eff >= params.eff_target ? 'var(--green)' : liveData.eff >= params.eff_critical ? 'var(--orange)' : 'var(--red)';
+  const effEl = document.getElementById('heroEff');
+  effEl.className = 'hs-val';
+  effEl.style.color = liveData.eff >= params.eff_target ? '' : liveData.eff >= params.eff_critical ? 'var(--orange)' : 'var(--red)';
+
+  // Downtime machine badge
+  const dtColor = liveData.downtime > params.dt_critical ? 'er' : liveData.downtime > params.dt_warn ? 'wn' : 'ok';
+  const dtBadge = document.getElementById('mPresseBadge');
+  dtBadge.className = `mbadge ${dtColor}`;
+  dtBadge.textContent = `Arrêt ${liveData.downtime}min`;
+
+  // Alert descriptions referencing seuils
+  document.getElementById('alert1Title').textContent = `Arrêt Presse – ${liveData.downtime} minutes`;
+  document.getElementById('alert1Desc').textContent  = `Dépasse seuil critique ${params.dt_critical}min. Vérification requise immédiatement.`;
+  document.getElementById('alert2Title').textContent = `1er Choix – ${liveData.q1}% seulement`;
+  document.getElementById('alert2Desc').textContent  = `Objectif ${params.q1_target}% non atteint ce shift. Vérifier réglages triage.`;
+
+  // Analyse page
+  const q1Gap = params.q1_target - liveData.q1;
+  document.getElementById('analyseQ1Title').textContent = `Objectif 1er Choix: −${q1Gap} points`;
+  document.getElementById('analyseQ1Desc').textContent  = `À ${liveData.q1}%, il manque ${q1Gap} points pour atteindre l'objectif ${params.q1_target}%. Réduire les pertes Triage de 150→50 pcs permettrait de gagner ~2 points immédiatement.`;
+  document.getElementById('analyseArretsDesc').innerHTML = `<strong>${liveData.downtime}min arrêt Presse</strong> = ${liveData.downtime * params.cycle_target} tuiles non produites (${liveData.downtime}×${params.cycle_target}). Cause directe du retard +31min. Disponibilité actuelle: 89.6% vs objectif 95%.`;
+
+  // Threshold info chips on charts page
+  document.getElementById('tchipLoss').textContent  = `⚠️ Pertes max: ${params.loss_max}%`;
+  document.getElementById('tchipDt').textContent    = `⏱️ Arrêt max: ${params.dt_critical}min`;
+  document.getElementById('tchipCycle').textContent = `🏭 Cycle cible: ${params.cycle_target} t/min`;
+
+  // KPI summary table
+  renderKpiSummary();
+
+  // Update evolution chart threshold lines if chart exists
+  if(evolutionChartInstance) {
+    updateEvolutionChartThresholds();
+  }
+
+  // Update prod chart target line
+  if(chartInstances.prodChart) {
+    chartInstances.prodChart.data.datasets[1].data = Array.from({length:20},()=>params.prod_target/20);
+    chartInstances.prodChart.update('none');
+  }
+
+  // Update quality line chart references
+  if(chartInstances.qualityLine) {
+    // threshold data for quality
+    chartInstances.qualityLine.options.scales.y.min = 0;
+    chartInstances.qualityLine.options.scales.y.max = 100;
+    chartInstances.qualityLine.update('none');
+  }
+}
+
+function renderKpiSummary() {
+  const rows = [
+    {name:'TRS (OEE)',   val:'68%',          seuil:'80%',           ok:false,  warn:false},
+    {name:'Rendement',   val:`${liveData.eff}%`,      seuil:`${params.eff_target}%`,   ok:liveData.eff>=params.eff_target, warn:liveData.eff>=params.eff_critical},
+    {name:'1er Choix',   val:`${liveData.q1}%`,       seuil:`${params.q1_target}%`,    ok:liveData.q1>=params.q1_target,   warn:liveData.q1>=params.q1_critical},
+    {name:'Taux Pertes', val:`${liveData.lossRate}%`, seuil:`<${params.loss_max}%`,    ok:liveData.lossRate<=params.loss_max, warn:liveData.lossRate<=params.loss_max+3},
+    {name:'Arrêt Max',   val:`${liveData.downtime} min`, seuil:`<${params.dt_critical}min`, ok:liveData.downtime<=params.dt_warn, warn:liveData.downtime<=params.dt_critical},
+    {name:'Avancement',  val:'36%',          seuil:'—',             ok:false,  warn:true},
+    {name:'AI Détections',val:'53 pcs',      seuil:'—',             ok:true,   warn:false},
+    {name:'Séchoir %',   val:'40%',          seuil:'<25%',          ok:false,  warn:false},
+    {name:'Cycle Presse',val:`${liveData.cycle} t/min`, seuil:`${params.cycle_target} t/min`, ok:liveData.cycle>=params.cycle_target, warn:liveData.cycle>=params.cycle_target-2},
+  ];
+  const body = document.getElementById('kpiSumBody');
+  body.innerHTML = rows.map(r => {
+    const c = r.ok ? 'ok' : r.warn ? 'wn' : 'bd';
+    const icon = r.ok ? '✅ OK' : r.warn ? '⚠️ Bas' : '🔴 Critique';
+    const valColor = r.ok ? 'var(--green)' : r.warn ? 'var(--orange)' : 'var(--red)';
+    return `<tr>
+      <td>${r.name}</td>
+      <td style="color:${valColor};font-weight:700">${r.val}</td>
+      <td style="color:var(--t2)">${r.seuil}</td>
+      <td><span class="tbadge ${c}">${icon}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+// MODAL OPEN / CLOSE / SAVE
+// ══════════════════════════════════════════════
+function openParamModal() {
+  document.getElementById('p_q1_target').value    = params.q1_target;
+  document.getElementById('p_q1_critical').value  = params.q1_critical;
+  document.getElementById('p_loss_max').value     = params.loss_max;
+  document.getElementById('p_dt_warn').value      = params.dt_warn;
+  document.getElementById('p_dt_critical').value  = params.dt_critical;
+  document.getElementById('p_eff_target').value   = params.eff_target;
+  document.getElementById('p_eff_critical').value = params.eff_critical;
+  document.getElementById('p_cycle_target').value = params.cycle_target;
+  document.getElementById('p_prod_target').value  = params.prod_target;
+  document.getElementById('p_alerts_banner').checked = params.alerts_banner;
+  document.getElementById('p_sound').checked      = params.sound;
+  document.getElementById('paramModal').classList.add('open');
+}
+function closeParamModal(e) {
+  if(e.target === document.getElementById('paramModal')) closeParamModalDirect();
+}
+function closeParamModalDirect() {
+  document.getElementById('paramModal').classList.remove('open');
+}
+function saveParams() {
+  params.q1_target    = +document.getElementById('p_q1_target').value;
+  params.q1_critical  = +document.getElementById('p_q1_critical').value;
+  params.loss_max     = +document.getElementById('p_loss_max').value;
+  params.dt_warn      = +document.getElementById('p_dt_warn').value;
+  params.dt_critical  = +document.getElementById('p_dt_critical').value;
+  params.eff_target   = +document.getElementById('p_eff_target').value;
+  params.eff_critical = +document.getElementById('p_eff_critical').value;
+  params.cycle_target = +document.getElementById('p_cycle_target').value;
+  params.prod_target  = +document.getElementById('p_prod_target').value;
+  params.alerts_banner = document.getElementById('p_alerts_banner').checked;
+  params.sound         = document.getElementById('p_sound').checked;
+
+  closeParamModalDirect();
+  // Apply to EVERYTHING
+  applyParamsToDashboard();
+  checkAlerts();
+  showToast('✅ Seuils mis à jour sur tout le tableau de bord');
+}
+
+// ══════════════════════════════════════════════
+// ALERTS CHECK
+// ══════════════════════════════════════════════
+function checkAlerts() {
+  const criticals = [];
+  if(liveData.downtime > params.dt_critical) criticals.push(`Arrêt Presse – ${liveData.downtime}min dépassé (seuil ${params.dt_critical}min)`);
+  if(liveData.q1 < params.q1_critical)       criticals.push(`1er Choix ${liveData.q1}% – sous seuil ${params.q1_critical}%`);
+  if(liveData.lossRate > params.loss_max)     criticals.push(`Taux Pertes ${liveData.lossRate}% – max ${params.loss_max}%`);
+
+  const banner   = document.getElementById('alertBanner');
+  const bannerTx = document.getElementById('alertBannerText');
+  const dot      = document.getElementById('alertDot');
+
+  if(criticals.length > 0 && params.alerts_banner) {
+    banner.classList.add('show');
+    bannerTx.textContent = criticals[0] + (criticals.length>1 ? ` (+${criticals.length-1} autres)` : '');
+    dot.style.display = 'block';
+  } else {
+    banner.classList.remove('show');
+    dot.style.display = 'none';
+  }
+}
+
+// ══════════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+// ══════════════════════════════════════════════
+// CHAIN SELECTOR
+// ══════════════════════════════════════════════
+let currentChain = 'MPC';
+function selectChain(chain, el) {
+  currentChain = chain;
+  document.querySelectorAll('.cbn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  const isMPC = chain === 'MPC';
+  [['mpc-dash','wip-dash'],['mpc-charts','wip-charts'],['mpc-table','wip-table'],['mpc-analyse','wip-analyse']].forEach(([m,w])=>{
+    document.getElementById(m).style.display = isMPC?'':'none';
+    document.getElementById(w).style.display = isMPC?'none':'';
+  });
+  document.getElementById('mainScroll').scrollTop = 0;
+}
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+function showPage(idx) {
+  document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  document.querySelectorAll('.bni').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  document.getElementById('mainScroll').scrollTop = 0;
+  if(idx===1 && currentChain==='MPC') setTimeout(initCharts, 100);
+}
+
+function scrollToAlerts() {
+  const el = document.getElementById('alertsSection');
+  const scroll = document.getElementById('mainScroll');
+  if(el && scroll) scroll.scrollTo({top: el.offsetTop - 20, behavior:'smooth'});
+}
+
+// ══════════════════════════════════════════════
+// CHIPS
+// ══════════════════════════════════════════════
+document.querySelectorAll('.chips').forEach(row=>{
+  row.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      row.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+});
+
+// ══════════════════════════════════════════════
+// NOTIFICATIONS
+// ══════════════════════════════════════════════
+document.getElementById('notifBtn').addEventListener('click',()=>{
+  showPage(0);
+  setTimeout(scrollToAlerts, 150);
+});
+
+// ══════════════════════════════════════════════
+// MANUAL UPDATE
+// ══════════════════════════════════════════════
+function manualUpdate() {
+  const btn = document.getElementById('refreshBtn');
+  btn.style.transform='rotate(360deg)';
+  btn.style.transition='transform .5s ease';
+  setTimeout(()=>{ btn.style.transform=''; btn.style.transition=''; },600);
+  showToast('🔄 Données actualisées');
+}
+
+function manualUpdateTable() {
+  const ico = document.getElementById('tableUpdateIco');
+  ico.classList.add('spin');
+  setTimeout(()=>ico.classList.remove('spin'), 700);
+  applyFilters();
+  showToast('🔄 Tableau actualisé');
+}
+
+// ══════════════════════════════════════════════
+// AUTO UPDATE every 60s
+// ══════════════════════════════════════════════
+setInterval(()=>{
+  console.log('[AutoUpdate] tick – connectez votre Google Sheets API');
+}, 60000);
+
+// ══════════════════════════════════════════════
+// TABLE DATA
+// ══════════════════════════════════════════════
+const dataGeneral=[
+  {datetime:'2026-04-19 06:10',model:'HAYDER GRIS CL',shift:'6-14', prod:5836,loses:500,lossRate:8.6,q1:80,downtime:50,eff:83.6},
+  {datetime:'2026-04-19 14:05',model:'HAYDER GRIS CL',shift:'14-22',prod:6800,loses:380,lossRate:5.6,q1:89,downtime:18,eff:90.1},
+  {datetime:'2026-04-18 22:10',model:'SALMA BLANC',   shift:'22-6', prod:5900,loses:550,lossRate:9.3,q1:76,downtime:60,eff:76.4},
+  {datetime:'2026-04-18 14:00',model:'NOUR BEIGE',    shift:'14-22',prod:7200,loses:310,lossRate:4.3,q1:91,downtime:20,eff:91.2},
+  {datetime:'2026-04-19 06:15',model:'NOUR BEIGE',    shift:'6-14', prod:6300,loses:290,lossRate:4.6,q1:93,downtime:12,eff:94.2},
+];
+const dataLose=[
+  {datetime:'2026-04-19 09:01',prod:5836,total:500,ai:53,sechoir:200,sechoirPct:'40%',email:100,emailPct:'20%',four:50,fourPct:'10%',triage:150,triagePct:'30%'},
+  {datetime:'2026-04-19 10:01',prod:5900,total:480,ai:48,sechoir:190,sechoirPct:'40%',email:95,emailPct:'20%',four:47,fourPct:'10%',triage:100,triagePct:'21%'},
+  {datetime:'2026-04-19 11:01',prod:6050,total:430,ai:60,sechoir:170,sechoirPct:'40%',email:80,emailPct:'19%',four:40,fourPct:'9%',triage:80,triagePct:'19%'},
+  {datetime:'2026-04-19 12:01',prod:6100,total:395,ai:55,sechoir:150,sechoirPct:'38%',email:70,emailPct:'18%',four:50,fourPct:'13%',triage:70,triagePct:'18%'},
+];
+const dataDowntime=[
+  {datetime:'2026-04-19 09:15',total:50,presse:50,email:45,four:40,triage:40},
+  {datetime:'2026-04-19 10:20',total:32,presse:20,email:12,four:10,triage:10},
+  {datetime:'2026-04-19 11:45',total:15,presse:10,email:5, four:5, triage:0},
+  {datetime:'2026-04-19 12:30',total:8, presse:0, email:8, four:0, triage:0},
+];
+const dataCycle=[
+  {datetime:'2026-04-19 09:01',presse:24,email:22,four:20,triage:21},
+  {datetime:'2026-04-19 10:01',presse:24,email:23,four:20,triage:22},
+  {datetime:'2026-04-19 11:01',presse:23,email:22,four:20,triage:21},
+  {datetime:'2026-04-19 12:01',presse:24,email:24,four:20,triage:22},
+];
+
+let currentTab = 'general';
+function selectTab(el, tab) {
+  document.querySelectorAll('.ttab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  currentTab = tab;
+  applyFilters();
+}
+
+function clearFilters() {
+  document.getElementById('filterModel').value = '';
+  document.getElementById('filterShift').value = '';
+  document.getElementById('filterStart').value = '2026-04-19T00:00';
+  document.getElementById('filterEnd').value   = '2026-04-19T23:59';
+  applyFilters();
+  showToast('✕ Filtres effacés');
+}
+
+function applyFilters() {
+  const model = document.getElementById('filterModel').value;
+  const shift = document.getElementById('filterShift').value;
+  const start = document.getElementById('filterStart').value.replace('T',' ');
+  const end   = document.getElementById('filterEnd').value.replace('T',' ');
+
+  let src;
+  if(currentTab==='general') src=dataGeneral;
+  else if(currentTab==='lose') src=dataLose;
+  else if(currentTab==='downtime') src=dataDowntime;
+  else src=dataCycle;
+
+  const filtered = src.filter(r=>{
+    if(currentTab==='general'){
+      if(model && r.model!==model) return false;
+      if(shift && r.shift!==shift) return false;
+    }
+    if(start && r.datetime < start) return false;
+    if(end   && r.datetime > end)   return false;
+    return true;
+  });
+  renderTable(filtered, currentTab);
+}
+
+function badge(val,ok,warn){ const c=val>=ok?'ok':val>=warn?'wn':'bd'; return `<span class="tbadge ${c}">${val}%</span>`; }
+
+function renderTable(data, tab) {
+  const wrap = document.getElementById('tableWrap');
+  if(!data.length){
+    wrap.innerHTML='<div style="padding:20px;text-align:center;color:var(--t3);font-size:12px;font-weight:500">Aucune donnée pour ces filtres</div>';
+    document.getElementById('tableCount').textContent='0 résultat(s)';
+    return;
+  }
+  let cols, rows;
+  if(tab==='general'){
+    cols=['Date/Heure','Modèle','Shift','Produit','Pertes','Perte%','1C%','Arrêt','Rend.'];
+    rows=data.map(r=>{
+      const ec=r.eff>=params.eff_target?'ok':r.eff>=params.eff_critical?'wn':'bd';
+      const qc=r.q1>=params.q1_target?'ok':r.q1>=params.q1_critical?'wn':'bd';
+      const lc=r.lossRate<=params.loss_max?'ok':r.lossRate<=(params.loss_max+3)?'wn':'bd';
+      return `<tr>
+        <td>${r.datetime.slice(5)}</td>
+        <td style="color:var(--t1);font-weight:600;max-width:90px;overflow:hidden;text-overflow:ellipsis">${r.model}</td>
+        <td>${r.shift}</td>
+        <td style="color:var(--t1);font-weight:700">${r.prod.toLocaleString()}</td>
+        <td style="color:var(--red);font-weight:600">${r.loses}</td>
+        <td><span class="tbadge ${lc}">${r.lossRate}%</span></td>
+        <td>${badge(r.q1,params.q1_target,params.q1_critical)}</td>
+        <td style="color:${r.downtime>params.dt_critical?'var(--red)':r.downtime>params.dt_warn?'var(--orange)':'var(--t2)'};font-weight:600">${r.downtime}m</td>
+        <td>${badge(r.eff,params.eff_target,params.eff_critical)}</td>
+      </tr>`;
+    });
+  } else if(tab==='lose'){
+    cols=['Heure','Produit','Total','Séchoir','%','Émail','%','Four','%','Triage','%','AI'];
+    rows=data.map(r=>`<tr>
+      <td>${r.datetime.slice(11)}</td>
+      <td style="color:var(--t1);font-weight:700">${r.prod.toLocaleString()}</td>
+      <td style="color:var(--red);font-weight:700">${r.total}</td>
+      <td>${r.sechoir}</td><td style="color:var(--orange);font-size:9px;font-weight:700">${r.sechoirPct}</td>
+      <td>${r.email}</td><td style="color:var(--yellow);font-size:9px;font-weight:700">${r.emailPct}</td>
+      <td>${r.four}</td><td style="color:var(--accent2);font-size:9px;font-weight:700">${r.fourPct}</td>
+      <td>${r.triage}</td><td style="color:var(--red);font-size:9px;font-weight:700">${r.triagePct}</td>
+      <td style="color:var(--green);font-weight:700">${r.ai}</td>
+    </tr>`);
+  } else if(tab==='downtime'){
+    cols=['Heure','Total','Presse','Émail','Four','Triage'];
+    rows=data.map(r=>{
+      const cl=r.total>params.dt_critical?'bd':r.total>params.dt_warn?'wn':'ok';
+      return `<tr>
+        <td>${r.datetime.slice(11)}</td>
+        <td><span class="tbadge ${cl}">${r.total}m</span></td>
+        <td style="color:${r.presse>params.dt_critical?'var(--red)':r.presse>0?'var(--orange)':'var(--t2)'};font-weight:600">${r.presse}m</td>
+        <td style="color:${r.email>params.dt_critical?'var(--red)':r.email>0?'var(--orange)':'var(--t2)'}">${r.email}m</td>
+        <td style="color:${r.four>0?'var(--orange)':'var(--t2)'}">${r.four}m</td>
+        <td>${r.triage}m</td>
+      </tr>`;
+    });
+  } else {
+    cols=['Heure','Presse','Émail','Four','Triage'];
+    rows=data.map(r=>`<tr>
+      <td>${r.datetime.slice(11)}</td>
+      <td style="color:${r.presse>=params.cycle_target?'var(--green)':'var(--orange)'};font-weight:700">${r.presse}</td>
+      <td>${r.email}</td>
+      <td style="color:${r.four<params.cycle_target-2?'var(--orange)':'var(--t1)'};font-weight:600">${r.four}</td>
+      <td>${r.triage}</td>
+    </tr>`);
+  }
+  wrap.innerHTML=`<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  document.getElementById('tableCount').textContent=`${data.length} ligne(s) affichée(s)`;
+}
+applyFilters();
+
+// ══════════════════════════════════════════════
+// CHARTS
+// ══════════════════════════════════════════════
+function initCharts(){
+  if(chartsInit) return;
+  chartsInit = true;
+  const gc='rgba(99,155,255,0.08)', tc='#8ba3cc';
+  Chart.defaults.color = tc;
+  Chart.defaults.borderColor = gc;
+  Chart.defaults.font.family = 'Poppins';
+  const base={responsive:true,maintainAspectRatio:false,animation:{duration:700}};
+
+  // ── Evolution Chart: Pertes / Cycle / Downtime over time ──
+  const evData = getFilteredTimeData();
+  evolutionChartInstance = new Chart(document.getElementById('evolutionChart'),{
+    type:'line',
+    data:{
+      labels: evData.map(r=>r.time),
+      datasets:[
+        {
+          label:'Pertes (%)',
+          data: evData.map(r=>r.lossRate),
+          borderColor:'#ff4060',
+          backgroundColor:'rgba(255,64,96,0.08)',
+          fill:true, tension:0.4, pointRadius:3,
+          pointBackgroundColor:'#ff4060', borderWidth:2, yAxisID:'y'
+        },
+        {
+          label:'Cycle (t/min)',
+          data: evData.map(r=>r.cycle),
+          borderColor:'#3d7fff',
+          backgroundColor:'transparent',
+          fill:false, tension:0.4, pointRadius:3,
+          pointBackgroundColor:'#3d7fff', borderWidth:2, yAxisID:'y2'
+        },
+        {
+          label:'Arrêts (min)',
+          data: evData.map(r=>r.downtime),
+          borderColor:'#ff9f2e',
+          backgroundColor:'rgba(255,159,46,0.06)',
+          fill:true, tension:0.4, pointRadius:3,
+          pointBackgroundColor:'#ff9f2e', borderWidth:2, yAxisID:'y3'
+        },
+        // Threshold lines
+        {
+          label:`Seuil Pertes (${params.loss_max}%)`,
+          data: evData.map(()=>params.loss_max),
+          borderColor:'rgba(255,64,96,0.45)',
+          borderDash:[5,4], fill:false, tension:0,
+          pointRadius:0, borderWidth:1.5, yAxisID:'y'
+        },
+        {
+          label:`Seuil Arrêts (${params.dt_critical}min)`,
+          data: evData.map(()=>params.dt_critical),
+          borderColor:'rgba(255,159,46,0.45)',
+          borderDash:[5,4], fill:false, tension:0,
+          pointRadius:0, borderWidth:1.5, yAxisID:'y3'
+        },
+        {
+          label:`Cible Cycle (${params.cycle_target} t/min)`,
+          data: evData.map(()=>params.cycle_target),
+          borderColor:'rgba(61,127,255,0.4)',
+          borderDash:[5,4], fill:false, tension:0,
+          pointRadius:0, borderWidth:1.5, yAxisID:'y2'
+        },
+      ]
+    },
+    options:{
+      ...base,
+      interaction:{mode:'index',intersect:false},
+      plugins:{
+        legend:{
+          position:'bottom',
+          labels:{font:{size:9},boxWidth:8,padding:7,
+            filter:(item)=>!item.text.startsWith('Seuil')&&!item.text.startsWith('Cible')
+          }
+        },
+        tooltip:{
+          callbacks:{
+            afterBody:(items)=>{
+              const lossItem = items.find(i=>i.dataset.label==='Pertes (%)');
+              const dtItem   = items.find(i=>i.dataset.label==='Arrêts (min)');
+              const lines = [];
+              if(lossItem && lossItem.raw > params.loss_max) lines.push(`⚠️ Pertes > seuil (${params.loss_max}%)`);
+              if(dtItem && dtItem.raw > params.dt_critical) lines.push(`🔴 Arrêt > critique (${params.dt_critical}min)`);
+              return lines;
+            }
+          }
+        }
+      },
+      scales:{
+        x:{grid:{display:false},ticks:{font:{size:9},maxTicksLimit:8}},
+        y:{
+          position:'left',
+          title:{display:true,text:'Pertes %',font:{size:8},color:'#ff4060'},
+          grid:{color:gc},ticks:{font:{size:9}},
+          min:0, max:15
+        },
+        y2:{
+          position:'right',
+          title:{display:true,text:'Cycle t/min',font:{size:8},color:'#3d7fff'},
+          grid:{display:false},ticks:{font:{size:9}},
+          min:15, max:30
+        },
+        y3:{
+          position:'right',
+          offset:true,
+          title:{display:true,text:'Arrêts min',font:{size:8},color:'#ff9f2e'},
+          grid:{display:false},ticks:{font:{size:9}},
+          min:0, max:60
+        }
+      }
+    }
+  });
+
+  // ── Production Chart ──
+  chartInstances.prodChart = new Chart(document.getElementById('prodChart'),{
+    type:'line',
+    data:{
+      labels:Array.from({length:20},(_,i)=>{const h=9+Math.floor(i/4);const m=String((i%4)*15).padStart(2,'0');return h+':'+m}),
+      datasets:[
+        {label:'Production',data:Array.from({length:20},(_,i)=>Math.round(220+i*12)),borderColor:'#3d7fff',backgroundColor:'rgba(61,127,255,0.1)',fill:true,tension:0.4,pointRadius:0,borderWidth:2},
+        {label:`Cible (${params.prod_target.toLocaleString()})`,data:Array.from({length:20},()=>params.prod_target/20),borderColor:'rgba(34,211,142,0.4)',borderDash:[4,4],fill:false,tension:0,pointRadius:0,borderWidth:1.5}
+      ]
+    },
+    options:{...base,plugins:{legend:{position:'bottom',labels:{font:{size:9},boxWidth:8,padding:8}}},scales:{x:{grid:{display:false},ticks:{font:{size:9},maxTicksLimit:6}},y:{grid:{color:gc},ticks:{font:{size:9}}}}}
+  });
+
+  // ── Loss Donut ──
+  new Chart(document.getElementById('lossDonut'),{
+    type:'doughnut',
+    data:{labels:['Séchoir 40%','Triage 30%','Émaillage 20%','Four 10%','AI évité'],datasets:[{data:[200,150,100,50,53],backgroundColor:['#ff9f2e','#ff4060','#f5d500','#3d7fff','#22d38e'],borderWidth:0}]},
+    options:{...base,plugins:{legend:{position:'bottom',labels:{font:{size:9},padding:7,boxWidth:8}}},cutout:'62%'}
+  });
+
+  // ── Downtime Bar ──
+  new Chart(document.getElementById('downtimeBar'),{
+    type:'bar',
+    data:{labels:['Presse','Émaillage','Four','Triage'],datasets:[{data:[50,45,40,40],backgroundColor:['#ff4060','#ff9f2e','#ff9f2e','#ff9f2e'],borderRadius:6}]},
+    options:{...base,plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:(c)=>{const v=c.raw;return v>params.dt_critical?'🔴 Critique':v>params.dt_warn?'⚠️ Avert.':'✅ OK';}}}},scales:{x:{grid:{display:false},ticks:{font:{size:9}}},y:{grid:{color:gc},ticks:{font:{size:9}}}}}
+  });
+
+  // ── Quality Line ──
+  chartInstances.qualityLine = new Chart(document.getElementById('qualityLine'),{
+    type:'line',
+    data:{labels:['8h','9h','10h','11h','12h','13h','14h'],datasets:[
+      {label:'1er',data:[82,79,78,80,81,80,80],borderColor:'#22d38e',tension:0.4,pointRadius:3,pointBackgroundColor:'#22d38e',borderWidth:2,fill:false},
+      {label:'2ème',data:[10,11,12,10,10,10,10],borderColor:'#ff9f2e',tension:0.4,pointRadius:3,pointBackgroundColor:'#ff9f2e',borderWidth:2,fill:false},
+      {label:'3ème',data:[8,10,10,10,9,10,10],borderColor:'#ff4060',tension:0.4,pointRadius:3,pointBackgroundColor:'#ff4060',borderWidth:2,fill:false},
+    ]},
+    options:{...base,plugins:{legend:{position:'bottom',labels:{font:{size:9},boxWidth:8,padding:7}}},scales:{x:{grid:{display:false},ticks:{font:{size:9}}},y:{grid:{color:gc},ticks:{font:{size:9}},min:0,max:100}}}
+  });
+
+  // ── Shift Bar ──
+  new Chart(document.getElementById('shiftBar'),{
+    type:'bar',
+    data:{labels:['6h–14h','14h–22h','22h–6h'],datasets:[{data:[83.6,91.2,78.4],backgroundColor:['rgba(255,159,46,.75)','rgba(34,211,142,.75)','rgba(255,64,96,.75)'],borderRadius:8}]},
+    options:{...base,plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:(c)=>{const v=c.raw;return v>=params.eff_target?'✅ Objectif atteint':v>=params.eff_critical?'⚠️ En dessous objectif':'🔴 Critique';}}}},scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:gc},ticks:{font:{size:9}},min:60,max:100}}}
+  });
+}
+
+// ── Update evolution chart with new data + threshold lines ──
+function updateEvolutionChart(data) {
+  if(!evolutionChartInstance) return;
+  evolutionChartInstance.data.labels = data.map(r=>r.time);
+  evolutionChartInstance.data.datasets[0].data = data.map(r=>r.lossRate);
+  evolutionChartInstance.data.datasets[1].data = data.map(r=>r.cycle);
+  evolutionChartInstance.data.datasets[2].data = data.map(r=>r.downtime);
+  evolutionChartInstance.data.datasets[3].data = data.map(()=>params.loss_max);
+  evolutionChartInstance.data.datasets[4].data = data.map(()=>params.dt_critical);
+  evolutionChartInstance.data.datasets[5].data = data.map(()=>params.cycle_target);
+  evolutionChartInstance.update('active');
+}
+
+function updateEvolutionChartThresholds() {
+  if(!evolutionChartInstance) return;
+  const n = evolutionChartInstance.data.labels.length;
+  evolutionChartInstance.data.datasets[3].label = `Seuil Pertes (${params.loss_max}%)`;
+  evolutionChartInstance.data.datasets[3].data  = Array(n).fill(params.loss_max);
+  evolutionChartInstance.data.datasets[4].label = `Seuil Arrêts (${params.dt_critical}min)`;
+  evolutionChartInstance.data.datasets[4].data  = Array(n).fill(params.dt_critical);
+  evolutionChartInstance.data.datasets[5].label = `Cible Cycle (${params.cycle_target} t/min)`;
+  evolutionChartInstance.data.datasets[5].data  = Array(n).fill(params.cycle_target);
+  evolutionChartInstance.update('none');
+}
+
+// ══════════════════════════════════════════════
+// RING ANIMATION
+// ══════════════════════════════════════════════
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const c = document.getElementById('ring1C');
+    if(c) c.style.strokeDashoffset = 2*Math.PI*40*(1-liveData.q1/100);
+  },500);
+  // Initial dashboard apply
+  applyParamsToDashboard();
+  checkAlerts();
+});
+</script>
+</body>
+</html>
